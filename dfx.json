@@ -1,0 +1,32 @@
+{
+  "canisters": {
+    "ooMCMOo_backend": {
+      "main": "src/backend/main.mo",
+      "type": "motoko",
+      "declarations": {
+        "output": "src/declarations",
+        "node_compatible": true
+      }
+    },
+    "ooMCMOo_frontend": {
+      "dependencies": ["ooMCMOo_backend"],
+      "frontend": {
+        "entrypoint": "src/frontend/index.html"
+      },
+      "source": ["src/frontend"],
+      "type": "assets"
+    }
+  },
+  "networks": {
+    "local": {
+      "bind": "127.0.0.1:8000",
+      "type": "ephemeral"
+    },
+    "ic": {
+      "type": "persistent",
+      "providers": ["https://icp0.io"]
+    }
+  },
+  "version": 1,
+  "dfx": "0.20.0"
+}
